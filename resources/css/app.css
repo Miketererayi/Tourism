@@ -2866,3 +2866,34 @@ main {
     }
 }
 
+/* Accessibility Classes */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+.focus\:not-sr-only:focus {
+    position: absolute;
+    width: auto;
+    height: auto;
+    padding: 1rem;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    z-index: 9999;
+    top: 0;
+    left: 0;
+    background-color: var(--color-primary);
+    color: var(--color-text);
+    font-weight: bold;
+    outline: none;
+    box-shadow: var(--glass-shadow);
+}
