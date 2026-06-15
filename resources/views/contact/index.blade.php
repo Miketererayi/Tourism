@@ -26,7 +26,7 @@
                 </div>
                 
                 <div class="form-group">
-                    <label for="name" class="form-label">Name</label>
+                    <label for="name" class="form-label">Name <span class="text-red-500" aria-hidden="true">*</span></label>
                     <input type="text" name="name" id="name" class="form-control" value="{{ old('name') }}" required maxlength="100">
                     @error('name')
                         <div class="form-error">{{ $message }}</div>
@@ -34,7 +34,7 @@
                 </div>
                 
                 <div class="form-group">
-                    <label for="email" class="form-label">Email</label>
+                    <label for="email" class="form-label">Email <span class="text-red-500" aria-hidden="true">*</span></label>
                     <input type="email" name="email" id="email" class="form-control" value="{{ old('email') }}" required>
                     @error('email')
                         <div class="form-error">{{ $message }}</div>
@@ -42,7 +42,7 @@
                 </div>
                 
                 <div class="form-group">
-                    <label for="message" class="form-label">Message</label>
+                    <label for="message" class="form-label">Message <span class="text-red-500" aria-hidden="true">*</span></label>
                     <textarea name="message" id="message" class="form-control" rows="6" required maxlength="2000">{{ old('message') }}</textarea>
                     @error('message')
                         <div class="form-error">{{ $message }}</div>
