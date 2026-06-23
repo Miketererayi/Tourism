@@ -59,6 +59,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
     <!-- Custom Cursor (Desktop Only) -->
     <div class="custom-cursor-ring" id="customCursorRing"></div>
     <div class="custom-cursor-dot" id="customCursorDot"></div>
@@ -101,7 +102,7 @@
     @section('hero')
     @show
 
-    <main class="container">
+    <main id="main-content" class="container">
         @yield('content')
     </main>
 
