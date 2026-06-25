@@ -187,7 +187,7 @@
                     </div>
                     
                     <div class="form-group" style="margin-bottom: 1.25rem;">
-                        <textarea name="message" class="form-control" rows="3" placeholder="Message" required style="font-size:0.9rem; padding: 0.6rem 0.85rem;"></textarea>
+                        <textarea name="message" class="form-control" rows="3" placeholder="Message" aria-label="Message" required style="font-size:0.9rem; padding: 0.6rem 0.85rem;"></textarea>
                     </div>
                     
                     <button type="submit" class="btn btn-primary" style="width: 100%; border-radius: var(--radius-sm); padding: 0.75rem 1rem; font-size: 0.95rem;">
