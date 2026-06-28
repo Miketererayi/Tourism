@@ -1,3 +1,6 @@
 ## 2024-05-15 - Add Keyboard Focus Styles
 **Learning:** Found that many interactive elements (buttons, links) lack proper `focus-visible` styles, making keyboard navigation difficult and inaccessible. Relying only on `hover` or default browser focus is insufficient for a polished, accessible app.
 **Action:** Adding global `focus-visible` styles in `app.css` to ensure consistent and clear keyboard focus rings across all interactive elements.
+## 2024-06-28 - Grouped Accessibility Labels for Visual Components
+**Learning:** Found that visual components like 5-star ratings using multiple SVGs and raw text spans create confusing and redundant output for screen readers. Older versions of screen readers might also ignore `aria-label` on generic `span` tags if an explicit role is not defined.
+**Action:** When adding accessibility to complex visual elements, apply `aria-hidden="true"` to the internal visual/text elements to hide them from screen readers, and add a single, descriptive `aria-label` AND a `title` attribute to the parent container. The `title` acts as a helpful hover tooltip for mouse users and serves as a reliable fallback for screen readers that might ignore `aria-label` on non-interactive elements.
