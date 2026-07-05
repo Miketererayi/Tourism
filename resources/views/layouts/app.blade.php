@@ -70,7 +70,7 @@
                 <span>LOCAL <span style="color: var(--color-primary);">EXPLORE</span></span>
             </a>
             
-            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="navLinks">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
             </button>
 
@@ -80,7 +80,7 @@
                 <a href="{{ route('contact.index') }}" class="nav-btn-primary">Add Place</a>
                 
                 <div class="country-dropdown">
-                    <button class="country-btn" id="countryDropdownBtn" aria-label="Select Country">
+                    <button class="country-btn" id="countryDropdownBtn" aria-label="Select Country" aria-expanded="false" aria-controls="countryDropdownMenu">
                         <span class="flag" style="font-size: 1.1rem;">{{ $currentCountry->flag_emoji }}</span>
                         <span class="country-name">{{ $currentCountry->name }}</span>
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-primary);"><path d="m6 9 6 6 6-6"/></svg>
@@ -184,14 +184,25 @@
     <script>
         // Mobile Menu Toggle
         const mobileToggle = document.getElementById('mobileToggle');
-        if(mobileToggle) {
+        const navLinks = document.getElementById('navLinks');
+        if(mobileToggle && navLinks) {
             mobileToggle.addEventListener('click', function() {
-                document.getElementById('navLinks').classList.toggle('active');
-                const isOpen = document.getElementById('navLinks').classList.contains('active');
+                navLinks.classList.toggle('active');
+                const isOpen = navLinks.classList.contains('active');
+                mobileToggle.setAttribute('aria-expanded', isOpen);
                 if (isOpen) {
                     this.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
                 } else {
                     this.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>';
+                }
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                    mobileToggle.setAttribute('aria-expanded', 'false');
+                    mobileToggle.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>';
+                    mobileToggle.focus();
                 }
             });
         }
@@ -203,10 +214,20 @@
             countryDropdownBtn.addEventListener('click', function(e) {
                 e.stopPropagation();
                 countryDropdownMenu.classList.toggle('active');
+                const isOpen = countryDropdownMenu.classList.contains('active');
+                countryDropdownBtn.setAttribute('aria-expanded', isOpen);
             });
             document.addEventListener('click', function(e) {
                 if (!countryDropdownBtn.contains(e.target) && !countryDropdownMenu.contains(e.target)) {
                     countryDropdownMenu.classList.remove('active');
+                    countryDropdownBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && countryDropdownMenu.classList.contains('active')) {
+                    countryDropdownMenu.classList.remove('active');
+                    countryDropdownBtn.setAttribute('aria-expanded', 'false');
+                    countryDropdownBtn.focus();
                 }
             });
         }
