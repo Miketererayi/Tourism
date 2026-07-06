@@ -5,3 +5,6 @@
 ## 2024-05-16 - Accessible Star Ratings
 **Learning:** For components with repeating visual elements like star ratings, screen readers will read each individual SVG/icon and any adjacent raw text without context. Adding an `aria-label` to a generic wrapper `<span>` without a role might be ignored.
 **Action:** When building visual rating components, group them in a container with `role="img"` and `aria-label`, and hide the inner SVGs and text with `aria-hidden="true"`.
+## 2024-05-19 - Accessible Dropdowns and Mobile Menus
+**Learning:** Custom interactive elements like dropdowns and mobile menus strictly require state synchronization between visual display and screen readers, along with keyboard-friendly closing mechanisms.
+**Action:** Always add `aria-expanded` and `aria-controls` to the toggle button, dynamically update `aria-expanded` via JavaScript, and implement `Escape` key listeners to close the menus and return focus to the toggle button.
