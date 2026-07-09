@@ -254,16 +254,29 @@ document.addEventListener('DOMContentLoaded', () => {
     // Toggle Drawer
     btn.addEventListener('click', () => {
         drawer.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
     });
 
     closeBtn.addEventListener('click', () => {
         drawer.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.focus();
     });
 
     // Close on clicking outside
     document.addEventListener('click', (e) => {
         if (!drawer.contains(e.target) && !btn.contains(e.target) && drawer.classList.contains('open')) {
             drawer.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && drawer.classList.contains('open')) {
+            drawer.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+            btn.focus();
         }
     });
 

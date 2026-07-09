@@ -72,7 +72,7 @@
 </div>
 
 <!-- Floating Glassmorphic Concierge Tab -->
-<button class="concierge-floating-tab" id="conciergeBtn" aria-label="Open AI Concierge">
+<button class="concierge-floating-tab" id="conciergeBtn" aria-label="Open AI Concierge" aria-expanded="false" aria-controls="conciergeDrawer">
     <span class="pulse-dot"></span>
     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary-light);"><path d="m12 3-1.912 5.886L5 10.8l5.088 1.914L12 18.6l1.912-5.886L19 10.8l-5.088-1.914Z"/></svg>
     <span>Ask Tariro — AI Guide</span>
