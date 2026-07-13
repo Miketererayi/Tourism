@@ -5,3 +5,6 @@
 ## 2024-05-16 - Accessible Star Ratings
 **Learning:** For components with repeating visual elements like star ratings, screen readers will read each individual SVG/icon and any adjacent raw text without context. Adding an `aria-label` to a generic wrapper `<span>` without a role might be ignored.
 **Action:** When building visual rating components, group them in a container with `role="img"` and `aria-label`, and hide the inner SVGs and text with `aria-hidden="true"`.
+## 2024-07-13 - [Keyboard Accessible Custom Dropdowns]
+**Learning:** Custom interactive elements (like the country dropdown menu in `app.blade.php`) require explicit ARIA attributes (`aria-expanded`, `aria-controls`) and keyboard event listeners (`Escape` to close and return focus) to be fully accessible.
+**Action:** When implementing or modifying custom dropdowns or modals, always ensure `aria-expanded` is dynamically toggled and an `Escape` key listener is present to manage focus state.
