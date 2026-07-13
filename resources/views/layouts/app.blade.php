@@ -80,7 +80,7 @@
                 <a href="{{ route('contact.index') }}" class="nav-btn-primary">Add Place</a>
                 
                 <div class="country-dropdown">
-                    <button class="country-btn" id="countryDropdownBtn" aria-label="Select Country">
+                    <button class="country-btn" id="countryDropdownBtn" aria-label="Select Country" aria-expanded="false" aria-controls="countryDropdownMenu">
                         <span class="flag" style="font-size: 1.1rem;">{{ $currentCountry->flag_emoji }}</span>
                         <span class="country-name">{{ $currentCountry->name }}</span>
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-primary);"><path d="m6 9 6 6 6-6"/></svg>
@@ -203,10 +203,20 @@
             countryDropdownBtn.addEventListener('click', function(e) {
                 e.stopPropagation();
                 countryDropdownMenu.classList.toggle('active');
+                const isExpanded = countryDropdownMenu.classList.contains('active');
+                countryDropdownBtn.setAttribute('aria-expanded', isExpanded);
             });
             document.addEventListener('click', function(e) {
                 if (!countryDropdownBtn.contains(e.target) && !countryDropdownMenu.contains(e.target)) {
                     countryDropdownMenu.classList.remove('active');
+                    countryDropdownBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && countryDropdownMenu.classList.contains('active')) {
+                    countryDropdownMenu.classList.remove('active');
+                    countryDropdownBtn.setAttribute('aria-expanded', 'false');
+                    countryDropdownBtn.focus();
                 }
             });
         }
